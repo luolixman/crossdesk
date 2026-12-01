@@ -44,6 +44,7 @@ env:
 
 jobs:
   prepare-version:
+    if: github.repository_owner == 'kunkundi' || github.event_name == 'workflow_dispatch'
     name: Resolve desktop version
     runs-on: ubuntu-24.04
     outputs:
@@ -395,6 +396,7 @@ jobs:
 
   # iOS (also available as a standalone workflow)
   build-ios:
+    if: github.repository_owner == 'kunkundi' || github.event_name == 'workflow_dispatch'
     name: Build iOS
     uses: ./.github/workflows/build-ios.yml
     with:
@@ -404,6 +406,7 @@ jobs:
 
   # Android (also available as a standalone workflow)
   build-android:
+    if: github.repository_owner == 'kunkundi' || github.event_name == 'workflow_dispatch'
     name: Build Android
     uses: ./.github/workflows/build-android.yml
     with:
